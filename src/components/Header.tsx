@@ -2,6 +2,7 @@
 import { useRef } from "react";
 
 const LINKS = [
+  ["#sobre", "Sobre"],
   ["#preto-e-prata", "Preto & Prata"],
   ["#projetos", "Projetos"],
   ["#servicos", "Serviços"],

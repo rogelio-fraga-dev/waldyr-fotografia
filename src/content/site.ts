@@ -14,7 +14,7 @@ export const contact = {
 export const whatsappLink = (subject = "um trabalho") =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Salve, Waldyr! Vi seu site e me interessei, queria trocar uma ideia sobre ${subject}.`)}`;
 
-export const heroShots = [m("projetos/casanatura1.jpg"), m("projetos/backstage3.jpg"), m("projetos/congado2.jpg"), m("projetos/casanatura4.jpg"), m("waldyr3.jpg")];
+export const heroShots = [m("projetos/casanatura1.jpg"), m("projetos/backstage3.jpg"), m("projetos/congado2.jpg"), m("projetos/casanatura4.jpg")];
 
 // Carrossel da faixa diagonal: fotos dos projetos e algumas do filme.
 const fromProjects = (file: string) => {
@@ -39,6 +39,23 @@ export const stripShots: { src: string; alt: string; ratio: number }[] = [
   fromProjects("casanatura4"),
 ];
 
+export const about = {
+  title: "Tem momento que só eu vejo.",
+  text: [
+    "Eu sou o Waldyr Morais. Comecei há 13 anos, quando vi umas fotos bonitas e quis fazer a mesma coisa.",
+    "Meu estilo é a rua, o movimento. O que eu entrego é a minha visão: aquele segundo que passa e quase ninguém percebe.",
+    "O trabalho que abriu as portas para mim foi o Preto & Prata, logo aqui embaixo.",
+  ],
+  facts: [
+    ["Fotografa há", "13 anos"],
+    ["Base", "Araguari e Uberlândia, MG"],
+    ["Viaja", "Dependendo do evento"],
+    ["Também faz", "Música, como a que toca neste site"],
+  ],
+  photo: m("waldyr3.jpg"),
+  alt: "Waldyr de boné, com a mão cobrindo parte do rosto, iluminado pelo flash em uma festa",
+};
+
 export const plates = [
   { src: m("pretoeprata1.png"), alt: "Dois meninos com correntes de prata, um em pé e outro agachado, na rua" },
   { src: m("pretoeprata2.png"), alt: "Menino segurando correntes de prata com as duas mãos" },
@@ -59,7 +76,7 @@ export const steps = [
   { name: "Baixe a original", text: "Limpa e em alta, direto no celular." },
 ];
 
-// Textos fictícios. Só aparecem durante o desenvolvimento.
+// Textos fictícios. Aparecem com a etiqueta EXEMPLO aqui e na prévia; no domínio final, não.
 export const exampleTestimonials = [
   "Aqui entra o depoimento de quem contratou para um show.",
   "Aqui entra o depoimento de quem gravou um videoclipe.",

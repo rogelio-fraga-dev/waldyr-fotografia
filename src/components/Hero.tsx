@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { MOTION, gsap, useGSAP } from "./motion";
-import { heroShots, whatsappLink } from "@/content/site";
+import { contact, heroShots, whatsappLink } from "@/content/site";
 
 // Onde o flash aparece dentro da foto waldyr1.jpg (960 x 1440).
 const FLASH = { x: 850 / 960, y: 975 / 1440, width: 960, height: 1440, focusY: 0.62 };
@@ -92,6 +92,13 @@ export function Hero() {
         <p>Meu estilo é a rua, o movimento.</p>
         <div className="actions">
           <a className="gold" href={whatsappLink()}>Chamar no WhatsApp</a>
+          <a className="insta" href={contact.instagram} aria-label="Instagram do Waldyr">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
           <button type="button">Disparar o flash</button>
         </div>
       </div>

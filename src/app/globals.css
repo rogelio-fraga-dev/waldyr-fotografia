@@ -342,3 +342,7 @@ h1 { font-size: clamp(4rem, 11.4vw, 12.5rem); line-height: .84; letter-spacing: 
   *, ::before, ::after { transition: none !important; animation: none !important; }
   .strip-band { overflow: auto hidden; }
 }
+
+.actions .insta { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-left: -.8rem; border: 1px solid var(--silver); color: #fff; background: rgb(8 8 8 / .5); transition: background .2s, color .2s; }
+.actions .insta svg { width: 28px; height: 28px; }
+.actions .insta:hover { background: var(--silver); color: var(--bg); }

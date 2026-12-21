@@ -28,7 +28,7 @@ export function Globe() {
       const foot = t * t * (3 - 2 * t);
       const x = mix(mix(document.documentElement.clientWidth / 2, home.left + home.width / 2, pose.dock), slot.left + slot.width / 2, foot);
       const y = mix(mix(h / 2, home.top + home.height / 2, pose.dock), slot.top + slot.height / 2, foot);
-      scale = mix(mix(1, 68 / size, pose.dock), slot.height / size, foot);
+      scale = mix(mix(1, (home.width * 1.13) / size, pose.dock), slot.height / size, foot);
       el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})`;
     };
 

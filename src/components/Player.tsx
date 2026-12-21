@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { beat, pause, play } from "./sound";
+import { VIDEO_CLOSE, VIDEO_OPEN, beat, pause, play } from "./sound";
 
 const KEY = "som-pausado";
 
@@ -20,6 +20,7 @@ export function Player() {
     const first = (e: Event) => {
       const target = e.target as HTMLElement;
       if (root.current!.contains(target)) return stop(); // o próprio botão decide
+      if (target.closest?.(".preview")) return; // foi ver um vídeo, que tem som próprio
       if (target.closest?.('a[href^="http"], a[href^="mailto"]')) return; // está saindo do site
       if (e instanceof KeyboardEvent && ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
       stop();
@@ -33,7 +34,13 @@ export function Player() {
   useEffect(() => {
     if (!on) return;
     // Trocar de aba pausa; voltar continua.
-    const away = () => { if (document.hidden) pause(); else play().catch(() => setOn(false)); };
+    let waiting = false;
+    const resume = () => { if (!waiting && !document.hidden) play().catch(() => setOn(false)); };
+    const away = () => { if (document.hidden) pause(); else resume(); };
+    const opened = () => { waiting = true; pause(); };
+    const closed = () => { waiting = false; resume(); };
+    addEventListener(VIDEO_OPEN, opened);
+    addEventListener(VIDEO_CLOSE, closed);
     document.addEventListener("visibilitychange", away);
     let frame = 0;
     const paint = () => {
@@ -43,6 +50,8 @@ export function Player() {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) paint();
     return () => {
       document.removeEventListener("visibilitychange", away);
+      removeEventListener(VIDEO_OPEN, opened);
+      removeEventListener(VIDEO_CLOSE, closed);
       cancelAnimationFrame(frame);
     };
   }, [on]);

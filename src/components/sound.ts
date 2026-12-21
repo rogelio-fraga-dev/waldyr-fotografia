@@ -11,6 +11,10 @@ let fading = 0;
 
 const VOLUME = 0.6;
 
+// Enquanto um vídeo com som está aberto, a música espera.
+export const VIDEO_OPEN = "video-aberto";
+export const VIDEO_CLOSE = "video-fechado";
+
 // Precisa ser chamado dentro de um clique ou tecla: o navegador bloqueia som sem isso.
 export async function play() {
   if (!audio || !context) {

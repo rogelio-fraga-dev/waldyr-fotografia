@@ -37,7 +37,7 @@ export function Silver() {
         </div>
       </div>
       <div className="silver-end wrap">
-        <PreviewVideo src="/midia/preto-e-prata-previa.mp4" poster="/midia/preto-e-prata-capa.jpg" label="prévia de Preto e Prata" />
+        <PreviewVideo src="/midia/preto-e-prata-previa.mp4" full="/midia/preto-e-prata-com-som.mp4" poster="/midia/preto-e-prata-capa.jpg" label="Preto e Prata" />
         <div>
           <blockquote><p>“Nossa pele é de prata! Ela reflete luz.”</p><footer>- Bluesman</footer></blockquote>
           <p>O trabalho que abriu as portas da fotografia para o Waldyr.</p>

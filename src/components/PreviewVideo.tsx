@@ -2,12 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/content/asset";
 import { MOTION } from "./motion";
+import { VIDEO_CLOSE, VIDEO_OPEN } from "./sound";
 
-/** Prévia sem som. Toca só quando está na tela e pode ser pausada. */
-export function PreviewVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+/** Prévia sem som na página. Um toque abre o vídeo com som e controles. */
+export function PreviewVideo({ src, full, poster, label }: { src: string; full: string; poster: string; label: string }) {
   const video = useRef<HTMLVideoElement>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
   const [wanted, setWanted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setWanted(matchMedia(MOTION).matches);
@@ -17,16 +21,34 @@ export function PreviewVideo({ src, poster, label }: { src: string; poster: stri
   }, []);
 
   useEffect(() => {
-    if (wanted && visible) video.current!.play().catch(() => {});
+    if (wanted && visible && !open) video.current!.play().catch(() => {});
     else video.current!.pause();
-  }, [wanted, visible]);
+  }, [wanted, visible, open]);
+
+  const watch = () => {
+    setOpen(true);
+    dispatchEvent(new Event(VIDEO_OPEN));
+    viewer.current!.showModal();
+    player.current!.play().catch(() => {}); // se o navegador barrar, os controles ficam na tela
+  };
+  const closed = () => {
+    player.current!.pause();
+    setOpen(false);
+    dispatchEvent(new Event(VIDEO_CLOSE));
+  };
 
   return (
     <div className="preview">
-      <video ref={video} src={asset(src)} poster={asset(poster)} muted loop playsInline preload="metadata" aria-label={label} />
-      <button type="button" onClick={() => setWanted((w) => !w)} aria-label={`${wanted ? "Pausar" : "Tocar"} ${label}`}>
+      <video ref={video} src={asset(src)} poster={asset(poster)} muted loop playsInline preload="metadata" aria-hidden="true" />
+      <button type="button" className="watch" onClick={watch} aria-label={`Assistir com som: ${label}`}><span>Assistir com som</span></button>
+      <button type="button" className="hold" onClick={() => setWanted((w) => !w)} aria-label={`${wanted ? "Pausar" : "Tocar"} a prévia: ${label}`}>
         {wanted ? "Pausar" : "Tocar"}
       </button>
+      <dialog className="video-viewer" ref={viewer} onClose={closed} aria-label={label}
+        onClick={(e) => { if (e.target === e.currentTarget) viewer.current!.close(); }}>
+        <button type="button" onClick={() => viewer.current!.close()}>Fechar</button>
+        <video ref={player} src={asset(full)} poster={asset(poster)} controls playsInline preload="none" />
+      </dialog>
     </div>
   );
 }

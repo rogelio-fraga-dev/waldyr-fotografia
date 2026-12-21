@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# Gerado por scripts/fotos.mjs
+/public/fotos
+
+# Originais e anotações: ficam só no computador (o repositório é público)
+/eventos
+/docs
+/*.jpg
+/*.JPEG
+/*.png
+/*.PNG
+/*.mp4
+/*.mp3

@@ -1,0 +1,17 @@
+/* Preto & Prata: sem dourado */
+.silver-view { position: relative; height: 104svh; }
+.silver h2 { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12vh var(--pad) 4vh; font-size: min(21.5vw, 46vh); line-height: .78; letter-spacing: -.055em; white-space: nowrap; }
+.silver h2 span { align-self: flex-start; color: transparent; background: linear-gradient(105deg, #1f1f1f 40%, #8d8d8d 46%, #fff 50%, #8d8d8d 54%, #1f1f1f 60%) 50% 0 / 300% 100%; background-clip: text; padding: .06em .08em .1em 0; }
+.silver h2 span + span { align-self: flex-end; }
+.plates { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.4vw, 40px); padding-top: 8vh; }
+.plate { position: relative; width: min(27vw, 50vh); aspect-ratio: 4 / 5; overflow: hidden; box-shadow: 0 30px 80px #000c; }
+.plate:nth-child(1) { margin-top: 9vh; }
+.plate:nth-child(2) { margin-top: -9vh; }
+.plate:nth-child(3) { margin-top: 5vh; }
+.plate img { filter: grayscale(1); }
+.plate i { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, #fffc 50%, transparent 70%); mix-blend-mode: soft-light; transform: translateX(-100%); }
+.silver-end { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; padding-block: 8vh 18vh; }
+.silver-end .preview { aspect-ratio: 16 / 9; }
+.silver-end blockquote { font-size: clamp(1.7rem, 3vw, 3rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; color: #fff; margin-bottom: 1.2rem; }
+.silver-end blockquote footer { font-size: 1.1rem; font-weight: 500; letter-spacing: 0; margin-top: .9em; color: var(--silver); }
+.silver-end a { display: inline-block; margin-top: 1em; }

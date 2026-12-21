@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { Wire } from "./Wire";
-import { MOTION, ScrollTrigger, gsap, useGSAP } from "./motion";
-import { stripShots } from "@/content/site";
+import { Wire } from "@/landing/components/Wire";
+import { MOTION, ScrollTrigger, gsap, useGSAP } from "@/landing/lib/motion";
+import { stripShots } from "@/landing/content/site";
 
 export function Strip() {
   const root = useRef<HTMLElement>(null);

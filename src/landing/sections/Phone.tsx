@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { MOTION } from "./motion";
-import { steps } from "@/content/site";
+import { MOTION } from "@/landing/lib/motion";
+import { steps } from "@/landing/content/site";
 
-const TILES = ["waldyr3.jpg", "waldyr2.jpg", "filme-som.jpg", "filme-rua.jpg", "filme-corrente.jpg", "filme-pista.jpg"];
+const TILES = ["waldyr/waldyr3.jpg", "waldyr/waldyr2.jpg", "filme/filme-som.jpg", "filme/filme-rua.jpg", "filme/filme-corrente.jpg", "filme/filme-pista.jpg"];
 const BAR = ["Rolê de sábado", "Quero essa", "Pagando", "Baixar original"];
 
 /** Só uma demonstração do app de fotos, que ainda não existe. */
@@ -36,7 +36,7 @@ export function Phone() {
               {TILES.map((file) => <div key={file}><Image src={`/midia/${file}`} alt="" fill sizes="160px" /></div>)}
             </div>
             <div className="pick">
-              <Image src="/midia/waldyr3.jpg" alt="" fill sizes="640px" />
+              <Image src="/midia/waldyr/waldyr3.jpg" alt="" fill sizes="640px" />
               <span>WALDYR MORAIS WALDYR MORAIS WALDYR MORAIS WALDYR MORAIS</span>
             </div>
             <div className="pay"><b>Pix</b><i /><span>Esperando o pagamento</span></div>

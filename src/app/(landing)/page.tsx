@@ -1,17 +1,17 @@
-import { Globe } from "@/components/Globe";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Strip } from "@/components/Strip";
-import { About } from "@/components/About";
-import { Silver } from "@/components/Silver";
-import { Projects } from "@/components/Projects";
-import { Services } from "@/components/Services";
-import { Film } from "@/components/Film";
-import { Player } from "@/components/Player";
-import { Phone } from "@/components/Phone";
-import { Footer } from "@/components/Footer";
-import { BASE } from "@/content/asset";
-import { exampleTestimonials, faq } from "@/content/site";
+import { Globe } from "@/landing/components/Globe";
+import { Header } from "@/landing/components/Header";
+import { Hero } from "@/landing/sections/Hero";
+import { Strip } from "@/landing/sections/Strip";
+import { About } from "@/landing/sections/About";
+import { Silver } from "@/landing/sections/Silver";
+import { Projects } from "@/landing/sections/Projects";
+import { Services } from "@/landing/sections/Services";
+import { Film } from "@/landing/sections/Film";
+import { Player } from "@/landing/components/Player";
+import { Phone } from "@/landing/sections/Phone";
+import { Footer } from "@/landing/components/Footer";
+import { BASE } from "@/shared/asset";
+import { exampleTestimonials, faq } from "@/landing/content/site";
 
 export default function Page() {
   // Depoimentos de exemplo: só no desenvolvimento e na prévia do GitHub Pages, nunca no domínio final.

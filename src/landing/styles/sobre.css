@@ -1,0 +1,14 @@
+/* Sobre */
+.about { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 90px); align-items: center; padding-block: 12vh 8vh; }
+.finder { --t: 0%; --r: 0%; --b: 0%; --l: 0%; position: relative; aspect-ratio: 5 / 4; overflow: hidden; margin-left: calc(var(--pad) * -1); }
+.finder img { object-position: 56% 50%; }
+.finder-soft { filter: blur(9px) brightness(.38) grayscale(1); transform: scale(1.05); }
+.finder-sharp { clip-path: inset(var(--t) var(--r) var(--b) var(--l)); }
+.finder i { --c: #fff; position: absolute; inset: var(--t) var(--r) var(--b) var(--l); margin: 14px;
+  background: linear-gradient(var(--c) 0 0) 0 0 / 30px 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px 30px, linear-gradient(var(--c) 0 0) 100% 0 / 30px 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px 30px, linear-gradient(var(--c) 0 0) 0 100% / 30px 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px 30px, linear-gradient(var(--c) 0 0) 100% 100% / 30px 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px 30px; background-repeat: no-repeat; }
+.about h2 { color: #fff; margin-bottom: .45em; }
+.about-copy p { max-width: 44ch; margin-top: .9em; }
+.about dl { margin-top: 1.8em; display: grid; gap: .4em; }
+.about dl div { display: grid; grid-template-columns: 7.5em 1fr; }
+.about dt { color: #929292; }
+.about dd { margin: 0; color: #ececec; }

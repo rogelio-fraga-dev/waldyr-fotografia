@@ -1,4 +1,4 @@
-import { asset } from "@/content/asset";
+import { asset } from "@/shared/asset";
 
 /** Som do site. Os arames leem beat() para vibrar com a música. */
 let audio: HTMLAudioElement | null = null;
@@ -18,7 +18,7 @@ export const VIDEO_CLOSE = "video-fechado";
 // Precisa ser chamado dentro de um clique ou tecla: o navegador bloqueia som sem isso.
 export async function play() {
   if (!audio || !context) {
-    audio = new Audio(asset("/midia/musica-waldyr.mp3"));
+    audio = new Audio(asset("/midia/musica/musica-waldyr.mp3"));
     audio.loop = true;
     context = new AudioContext();
     gain = context.createGain();

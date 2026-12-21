@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { MOTION, gsap, useGSAP } from "./motion";
-import { about } from "@/content/site";
+import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
+import { about } from "@/landing/content/site";
 
 /** O visor da câmera procura pela foto e, quando acha, revela a cena inteira. */
 export function About() {

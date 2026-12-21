@@ -1,0 +1,7 @@
+/* Faixa diagonal */
+.strip { position: relative; z-index: 5; overflow-x: clip; height: clamp(230px, 29vw, 440px); margin-top: clamp(-150px, -9vw, -50px); }
+.strip-band { position: absolute; left: -6vw; width: 112vw; top: 50%; transform: translateY(-50%) rotate(-7deg); background: var(--bg); padding: 6px 0; }
+.strip-track, .strip ul { display: flex; }
+.strip-track { width: max-content; will-change: transform; }
+.strip ul { list-style: none; padding: 6px 0; }
+.strip li { position: relative; height: clamp(150px, 17vw, 270px); margin-right: 8px; overflow: hidden; flex: none; }

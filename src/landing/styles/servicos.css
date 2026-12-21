@@ -1,0 +1,17 @@
+/* Serviços */
+/* Única seção clara do site: prata com letra preta */
+.services { display: grid; grid-template-columns: 2fr 3fr; column-gap: clamp(24px, 6vw, 110px); margin-top: 8vh; padding-block: calc(7vw + 7vh) calc(7vw + 6vh); background: linear-gradient(115deg, #a9a9a9, var(--silver) 30%, #dedede 52%, var(--silver) 74%, #a4a4a4); color: #1c1c1c; clip-path: polygon(0 7vw, 100% 0, 100% calc(100% - 7vw), 0 100%); }
+.services ::selection { background: var(--bg); color: #fff; }
+.services :focus-visible { outline-color: var(--bg); }
+.service-frame { position: sticky; margin-top: 4.5vw; top: 14vh; height: 72vh; clip-path: polygon(0 7%, 100% 0, 100% 93%, 0 100%); }
+.service-frame > div { position: absolute; inset: 0; overflow: hidden; background: var(--onyx); }
+.service-frame img { opacity: 0; }
+.service-frame img[data-on] { opacity: 1; }
+.service-list { padding-block: 9vh 5vh; }
+.services h2 { grid-column: 1 / -1; font-size: 14.2vw; line-height: .86; letter-spacing: -.06em; color: var(--bg); display: flex; justify-content: space-between; white-space: nowrap; margin-left: -.04em; }
+.service { display: block; text-decoration: none; padding-block: 5vh; }
+.service h3 { font-size: clamp(2.9rem, 7.6vw, 8rem); color: #6a6a6a; transition: color .35s, translate .35s; }
+.service p { margin-top: 1em; max-width: 34ch; }
+.service b { display: table; margin-top: .9em; color: var(--bg); border: 2px solid var(--bg); padding: .7em 1.1em; transition: background .25s, color .25s; }
+.service[data-on] h3 { color: var(--bg); translate: .12em 0; }
+.service[data-on] b { background: var(--bg); color: #fff; }

@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { MOTION, ScrollTrigger, gsap, useGSAP } from "./motion";
-import { services, whatsappLink } from "@/content/site";
+import { MOTION, ScrollTrigger, gsap, useGSAP } from "@/landing/lib/motion";
+import { services, whatsappLink } from "@/landing/content/site";
 
 export function Services() {
   const root = useRef<HTMLElement>(null);

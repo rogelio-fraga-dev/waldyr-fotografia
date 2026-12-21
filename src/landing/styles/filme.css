@@ -1,0 +1,9 @@
+/* Filme */
+.film-view { position: relative; height: 100svh; overflow: hidden; }
+.film-screen, .film-screen .preview { position: absolute; inset: 0; }
+.film-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #080808e6); pointer-events: none; }
+.film-screen .preview .hold { top: 96px; bottom: auto; right: var(--pad); }
+.film-copy { pointer-events: none; position: absolute; inset: auto 0 7vh; z-index: 3; display: grid; grid-template-columns: 1.3fr 1fr; gap: 4vw; align-items: end; color: #ececec; }
+.film-copy h2 { font-size: clamp(3.2rem, 9.5vw, 10rem); line-height: .82; color: #fff; }
+.film-copy p { max-width: 42ch; margin-bottom: .7em; }
+.film-copy a { pointer-events: auto; }

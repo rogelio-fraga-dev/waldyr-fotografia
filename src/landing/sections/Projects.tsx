@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Wire } from "./Wire";
-import { MOTION, gsap, useGSAP } from "./motion";
-import { projects } from "@/content/projects";
+import { Wire } from "@/landing/components/Wire";
+import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
+import { projects } from "@/landing/content/projects";
 
 const ALL = projects.flatMap((project) => project.photos.map((photo) => ({ ...photo, project: project.name })));
 // Igual ao @media da seção em globals.css

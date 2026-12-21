@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { VIDEO_CLOSE, VIDEO_OPEN, beat, pause, play } from "./sound";
+import { VIDEO_CLOSE, VIDEO_OPEN, beat, pause, play } from "@/landing/lib/sound";
 
 const KEY = "som-pausado";
 

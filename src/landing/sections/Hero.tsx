@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { MOTION, gsap, useGSAP } from "./motion";
-import { contact, heroShots, whatsappLink } from "@/content/site";
+import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
+import { contact, heroShots, whatsappLink } from "@/landing/content/site";
 
 // Onde o flash aparece dentro da foto waldyr1.jpg (960 x 1440).
 const FLASH = { x: 850 / 960, y: 975 / 1440, width: 960, height: 1440, focusY: 0.62 };
@@ -83,7 +83,7 @@ export function Hero() {
       </div>
       <div className="hero-edge" aria-hidden="true" />
       <div className="hero-man">
-        <Image src="/midia/waldyr1.jpg" alt="Waldyr Morais sorrindo no meio da festa, com a câmera e o flash na mão" fill preload sizes="(max-width: 760px) 100vw, 50vw" />
+        <Image src="/midia/waldyr/waldyr1.jpg" alt="Waldyr Morais sorrindo no meio da festa, com a câmera e o flash na mão" fill preload sizes="(max-width: 760px) 100vw, 50vw" />
       </div>
       <i className="burst" aria-hidden="true" />
       <i className="hero-light" aria-hidden="true" />

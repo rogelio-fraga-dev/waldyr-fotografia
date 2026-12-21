@@ -1,0 +1,15 @@
+/* A ordem importa: responsivo.css vem por último. */
+@import "./abertura.css";
+@import "./hero.css";
+@import "./faixa.css";
+@import "./sobre.css";
+@import "./preto-e-prata.css";
+@import "./video.css";
+@import "./servicos.css";
+@import "./filme.css";
+@import "./sistema.css";
+@import "./faq.css";
+@import "./rodape.css";
+@import "./projetos.css";
+@import "./som.css";
+@import "./responsivo.css";

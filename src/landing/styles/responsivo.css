@@ -1,0 +1,83 @@
+/* Celular e tablet */
+.menu-open, .service-photo { display: none; }
+@media (max-width: 899px) {
+  html { scroll-padding-top: 40px; }
+  .header { gap: 10px; padding-block: 8px; }
+  .home { width: 50px; height: 50px; }
+  .header > nav { display: none; }
+  .enter { margin-left: auto; }
+  .enter, .menu-open { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1em; color: #fff; }
+  .menu-open { border: 1px solid #0000; background: #080808b3; }
+  .menu[open] { display: flex; flex-direction: column; padding: 14px var(--pad) 8vh; }
+  .menu > button { align-self: flex-end; min-height: 60px; padding: 0 1.1em; color: #fff; }
+  .menu nav { display: grid; margin: auto 0 0; gap: 0; }
+  .menu nav a { font-size: min(13vw, 11svh, 5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.22; color: #fff; }
+
+  .about { grid-template-columns: 1fr; padding-block: 7vh 5vh; }
+  .finder { margin-right: calc(var(--pad) * -1); }
+  .silver-end, .film-copy, .system > div, .said, .faq, .services, .footer-top { grid-template-columns: 1fr; }
+  .service-frame { display: none; }
+  .service-list { padding-block: 6vh 0; }
+  .services h2 { display: block; font-size: 23vw; white-space: normal; }
+  .services h2 span { display: block; }
+  .service { padding-block: 0 9vh; }
+  .service-photo { display: block; position: relative; aspect-ratio: 4 / 3; margin-bottom: 1.2rem; overflow: hidden; clip-path: polygon(0 7%, 100% 0, 100% 93%, 0 100%); filter: grayscale(1) contrast(.85); transition: filter .5s; }
+  .service[data-on] .service-photo { filter: none; }
+  .service h3 { font-size: clamp(2.7rem, 13.5vw, 6rem); }
+  /* Vídeos inteiros, sem corte e de ponta a ponta */
+  .film { padding-block: 6vh 4vh; }
+  .film-view { height: auto; overflow: visible; }
+  .film-screen { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .film-screen::after { content: none; }
+  .film-screen .preview .hold { top: auto; bottom: 10px; right: 10px; }
+  .film-copy { position: static; gap: 1rem; padding-top: 1.6rem; }
+  .silver-end .preview { margin-inline: calc(var(--pad) * -1); }
+  .watch span { min-height: 48px; font-size: .95rem; }
+  .preview .hold { bottom: 10px; right: 10px; padding: 0 .9em; }
+  .phone { justify-self: center; width: min(66vw, 290px); }
+  .system-copy { grid-row: 1; }
+  .globe-slot { width: min(74vw, 420px); justify-self: center; }
+  .footer address { justify-content: start; gap: 0; }
+  .footer address > *, .silver-end a, .film-copy a, .actions button { display: inline-flex; align-items: center; min-height: 46px; }
+  .preview .hold { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 560px; --cut: 0px; }
+  .hero > .hero-man, .hero > .hero-edge { right: 14%; bottom: 30%; clip-path: ellipse(100% 100% at 0% 40%); }
+  .hero > .hero-edge { right: calc(14% - 4px); bottom: calc(30% - 4px); background: linear-gradient(#fff, #6d6d6d 40%, #fff 60%, var(--bg) 88%); }
+  .hero > .hero-man::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 48%, #080808e6 82%, var(--bg)); }
+  .hero > .hero-copy { left: var(--pad); bottom: clamp(84px, 12svh, 120px); }
+  h1 { font-size: min(23vw, 15svh); }
+  .hero-copy p { margin: .8em 0; }
+  .strip { height: 220px; margin-top: -60px; }
+  .silver h2 { font-size: 24vw; padding-block: 14vh 8vh; }
+  .plate { position: absolute; width: min(50vw, 24vh); }
+  .plate:nth-child(1) { left: 4vw; top: 17vh; margin: 0; }
+  .plate:nth-child(2) { right: 4vw; top: 31vh; margin: 0; }
+  .plate:nth-child(3) { left: 8vw; top: 49vh; margin: 0; }
+  .system li button { grid-template-columns: 1fr; gap: .2rem; }
+}
+@media (max-width: 360px) {
+  h1 { font-size: 21vw; }
+  .actions button { display: none; }
+}
+/* Celular deitado */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { min-height: 400px; }
+  .hero > .hero-copy { bottom: 70px; }
+  h1 { font-size: 25svh; }
+  .hero-copy p { margin: .6em 0; }
+  .strip { margin-top: -20px; }
+  .film-copy h2 { font-size: 15svh; }
+  .footer-top { grid-template-columns: 1fr 26vw auto; }
+  .globe-slot { width: 26vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  .strip-band { overflow: auto hidden; }
+}
+
+.actions .insta { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-left: -.8rem; border: 1px solid var(--silver); color: #fff; background: rgb(8 8 8 / .5); transition: background .2s, color .2s; }
+.actions .insta svg { width: 28px; height: 28px; }
+.actions .insta:hover { background: var(--silver); color: var(--bg); }

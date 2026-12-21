@@ -1,0 +1,20 @@
+/* Hero */
+.hero { --lx: 74vw; --ly: 34vh; --lr: 230px; --cut: 34vw; position: relative; height: 100svh; min-height: 620px; overflow: hidden; cursor: crosshair; }
+.hero > div, .hero-back > div { position: absolute; inset: 0; }
+.hero-back > div { left: var(--cut); }
+.hero-back img { opacity: 0; }
+.hero-back img[data-on] { opacity: 1; }
+.soft { filter: blur(11px) brightness(.5); transform: scale(1.05); }
+.sharp { mask-image: radial-gradient(circle var(--lr) at calc(var(--lx) - var(--cut)) var(--ly), #000 35%, transparent); }
+.hero-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #080808d9 82%); }
+.hero > .hero-man, .hero > .hero-edge { right: 52%; clip-path: ellipse(100% 92% at 0% 62%); }
+.hero > .hero-edge { right: calc(52% - 5px); background: linear-gradient(#fff, #6d6d6d 40%, #fff 65%, #777); }
+.hero-man img { object-position: 50% 62%; }
+.burst { position: absolute; left: var(--fx); top: var(--fy); width: 130vmax; height: 130vmax; margin: -65vmax; visibility: hidden; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, #fff 0 3%, #fff3c4 7%, #d4af3788 18%, transparent 46%), repeating-conic-gradient(from 8deg, #ffe9a855 0 2deg, transparent 4deg 19deg); mask-image: radial-gradient(circle, #000 10%, transparent 60%); }
+.hero-light { position: absolute; inset: 0; background: #fff8e0; visibility: hidden; pointer-events: none; }
+.hero > .hero-copy { inset: auto var(--pad) 19vh 51%; }
+h1 { font-size: clamp(4rem, 11.4vw, 12.5rem); line-height: .84; letter-spacing: -.045em; color: #fff; margin-left: -.05em; }
+.hero-copy p { font-size: clamp(1.15rem, 1.7vw, 1.7rem); margin: 1.1em 0; color: #ececec; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.actions button { color: #fff; text-decoration: underline; text-underline-offset: .3em; }

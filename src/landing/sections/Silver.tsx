@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { MOTION, gsap, useGSAP } from "./motion";
-import { PreviewVideo } from "./PreviewVideo";
-import { plates } from "@/content/site";
+import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
+import { PreviewVideo } from "@/landing/components/PreviewVideo";
+import { plates } from "@/landing/content/site";
 
 export function Silver() {
   const root = useRef<HTMLElement>(null);
@@ -37,7 +37,7 @@ export function Silver() {
         </div>
       </div>
       <div className="silver-end wrap">
-        <PreviewVideo src="/midia/preto-e-prata-previa.mp4" full="/midia/preto-e-prata-com-som.mp4" poster="/midia/preto-e-prata-capa.jpg" label="Preto e Prata" />
+        <PreviewVideo src="/midia/preto-e-prata/preto-e-prata-previa.mp4" full="/midia/preto-e-prata/preto-e-prata-com-som.mp4" poster="/midia/preto-e-prata/preto-e-prata-capa.jpg" label="Preto e Prata" />
         <div>
           <blockquote><p>“Nossa pele é de prata! Ela reflete luz.”</p><footer>- Bluesman</footer></blockquote>
           <p>O trabalho que abriu as portas da fotografia para o Waldyr.</p>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { beat } from "./sound";
-import { MOTION, gsap } from "./motion";
+import { beat } from "@/landing/lib/sound";
+import { MOTION, gsap } from "@/landing/lib/motion";
 
 const STEP = 12; // distância entre os pontos da corda, em px
 const GAP = 150; // distância entre as farpas, em px

@@ -9,7 +9,7 @@ next-env.d.ts
 /public/fotos
 
 # Originais e anotações: ficam só no computador (o repositório é público)
-/eventos
+/originais
 /docs
 /*.jpg
 /*.JPEG

@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { MOTION, gsap, useGSAP } from "./motion";
-import { PreviewVideo } from "./PreviewVideo";
+import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
+import { PreviewVideo } from "@/landing/components/PreviewVideo";
 
 export function Film() {
   const root = useRef<HTMLElement>(null);
@@ -20,7 +20,7 @@ export function Film() {
     <section className="film" id="filme" ref={root}>
       <div className="film-view">
         <div className="film-screen">
-          <PreviewVideo src="/midia/20-de-novembro-previa.mp4" full="/midia/20-de-novembro-com-som.mp4" poster="/midia/filme-pista.jpg" label="20 de novembro" />
+          <PreviewVideo src="/midia/filme/20-de-novembro-previa.mp4" full="/midia/filme/20-de-novembro-com-som.mp4" poster="/midia/filme/filme-pista.jpg" label="20 de novembro" />
         </div>
         <div className="film-copy wrap">
           <h2>20 de novembro</h2>

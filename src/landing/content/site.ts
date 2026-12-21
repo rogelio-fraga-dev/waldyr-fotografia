@@ -29,12 +29,12 @@ export const stripShots: { src: string; alt: string; ratio: number }[] = [
   fromProjects("casanatura2"),
   fromProjects("backstage4"),
   fromProjects("congado3"),
-  { src: m("filme-som.jpg"), alt: "Jovem de boné ao lado de um carro de som", ratio: 16 / 9 },
+  { src: m("filme/filme-som.jpg"), alt: "Jovem de boné ao lado de um carro de som", ratio: 16 / 9 },
   fromProjects("congado4"),
   fromProjects("backstage3"),
   fromProjects("casanatura5"),
   fromProjects("congado2"),
-  { src: m("waldyr2.jpg"), alt: "Waldyr com a câmera no meio da fumaça amarela", ratio: 3 / 2 },
+  { src: m("waldyr/waldyr2.jpg"), alt: "Waldyr com a câmera no meio da fumaça amarela", ratio: 3 / 2 },
   fromProjects("backstage1"),
   fromProjects("casanatura4"),
 ];
@@ -52,21 +52,21 @@ export const about = {
     ["Viaja", "Dependendo do evento"],
     ["Também faz", "Música, como a que toca neste site"],
   ],
-  photo: m("waldyr3.jpg"),
+  photo: m("waldyr/waldyr3.jpg"),
   alt: "Waldyr de boné, com a mão cobrindo parte do rosto, iluminado pelo flash em uma festa",
 };
 
 export const plates = [
-  { src: m("pretoeprata1.png"), alt: "Dois meninos com correntes de prata, um em pé e outro agachado, na rua" },
-  { src: m("pretoeprata2.png"), alt: "Menino segurando correntes de prata com as duas mãos" },
-  { src: m("pretoeprata3.png"), alt: "Dois meninos com correntes de prata olhando para a câmera" },
+  { src: m("preto-e-prata/pretoeprata1.png"), alt: "Dois meninos com correntes de prata, um em pé e outro agachado, na rua" },
+  { src: m("preto-e-prata/pretoeprata2.png"), alt: "Menino segurando correntes de prata com as duas mãos" },
+  { src: m("preto-e-prata/pretoeprata3.png"), alt: "Dois meninos com correntes de prata olhando para a câmera" },
 ];
 
 export const services = [
   { name: "Shows e eventos", text: "No meio da pista, perto do palco, onde a noite acontece.", src: m("projetos/casanatura3.jpg") },
   { name: "Backstage", text: "O que rola atrás da câmera do videoclipe.", src: m("projetos/backstage2.jpg") },
-  { name: "Videoclipes", text: "A sua música com a cara da rua.", src: m("filme-som.jpg") },
-  { name: "Filmes", text: "História real, com linguagem de cinema.", src: m("filme-pista.jpg") },
+  { name: "Videoclipes", text: "A sua música com a cara da rua.", src: m("filme/filme-som.jpg") },
+  { name: "Filmes", text: "História real, com linguagem de cinema.", src: m("filme/filme-pista.jpg") },
 ];
 
 export const steps = [

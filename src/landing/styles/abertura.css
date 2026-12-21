@@ -1,0 +1,16 @@
+/* Abertura e globo */
+.intro { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; align-items: center; animation: intro-fallback 0s 6s forwards; }
+.intro .wire { transform-origin: left; }
+@keyframes intro-fallback { to { visibility: hidden; } }
+.globe { position: fixed; top: 0; left: 0; width: min(74vmin, 600px); aspect-ratio: 1; z-index: 60; pointer-events: none; will-change: transform; }
+
+/* Menu */
+.header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 2rem; padding: 14px var(--pad); background: linear-gradient(#080808f2, #080808b3 55%, #08080800); font-size: 1rem; }
+.header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #080808f5; opacity: 0; transition: opacity .25s; }
+.header[data-solid]::before { opacity: 1; }
+.home { width: 60px; height: 60px; }
+.header nav { display: flex; gap: 1.8rem; margin-left: auto; }
+.header nav a { text-decoration: none; color: #dcdcdc; }
+.header nav a:hover { color: #fff; text-decoration: underline; }
+.enter { border: 1px solid var(--silver); padding: .55em 1.2em; text-decoration: none; color: #fff; transition: background .2s, color .2s; }
+.enter:hover { background: var(--silver); color: var(--bg); }

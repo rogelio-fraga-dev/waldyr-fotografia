@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { Wire } from "./Wire";
-import { contact, whatsappLink } from "@/content/site";
+import { Wire } from "@/landing/components/Wire";
+import { contact, whatsappLink } from "@/landing/content/site";
 
 export function Footer() {
   const name = useRef<HTMLParagraphElement>(null);

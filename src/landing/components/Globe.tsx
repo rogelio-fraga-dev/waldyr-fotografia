@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { Wire } from "./Wire";
-import { MOTION, gsap } from "./motion";
+import { Wire } from "@/landing/components/Wire";
+import { MOTION, gsap } from "@/landing/lib/motion";
 
 /** O logo em 3D. Um único globo: abre o site, vira o logo do menu e cresce no rodapé. */
 export function Globe() {

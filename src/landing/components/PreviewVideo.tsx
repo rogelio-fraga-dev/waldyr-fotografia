@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { asset } from "@/content/asset";
-import { MOTION } from "./motion";
-import { VIDEO_CLOSE, VIDEO_OPEN } from "./sound";
+import { asset } from "@/shared/asset";
+import { MOTION } from "@/landing/lib/motion";
+import { VIDEO_CLOSE, VIDEO_OPEN } from "@/landing/lib/sound";
 
 /** Prévia sem som na página. Um toque abre o vídeo com som e controles. */
 export function PreviewVideo({ src, full, poster, label }: { src: string; full: string; poster: string; label: string }) {

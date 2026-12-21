@@ -15,11 +15,11 @@ export function Footer() {
       <div className="wrap footer-top">
         <div>
           <h2>Bora pra rua?</h2>
-          <a className="gold" href={whatsappLink("Salve, Waldyr! Vi seu site e quero trocar uma ideia sobre um trabalho.")}>Chamar no WhatsApp</a>
+          <a className="gold" href={whatsappLink()}>Chamar no WhatsApp</a>
         </div>
         <div className="globe-slot" data-globe-slot aria-hidden="true" />
         <address>
-          <a href={whatsappLink("Salve, Waldyr!")}>{contact.phone}</a>
+          <a href={whatsappLink()}>{contact.phone}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.instagram}>@waldyrmorais</a>
           <span>Araguari e Uberlândia, MG</span>

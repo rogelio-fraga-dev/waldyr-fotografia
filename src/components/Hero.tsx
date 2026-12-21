@@ -91,7 +91,7 @@ export function Hero() {
         <h1>Waldyr<br />Morais</h1>
         <p>Meu estilo é a rua, o movimento.</p>
         <div className="actions">
-          <a className="gold" href={whatsappLink("Salve, Waldyr! Vi seu site e quero trocar uma ideia sobre um trabalho.")}>Chamar no WhatsApp</a>
+          <a className="gold" href={whatsappLink()}>Chamar no WhatsApp</a>
           <button type="button">Disparar o flash</button>
         </div>
       </div>

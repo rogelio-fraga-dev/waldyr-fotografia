@@ -42,7 +42,7 @@ export function Services() {
       <div className="service-list">
         {services.map(({ name, text, src }, i) => (
           <a key={name} className="service" data-on={i === active || undefined}
-            href={whatsappLink(`Salve, Waldyr! Quero falar sobre: ${name}.`)}
+            href={whatsappLink(name.toLowerCase())}
             onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
             <span className="service-photo" aria-hidden="true"><Image src={src} alt="" fill sizes="(max-width: 899px) 100vw, 1px" /></span>
             <h3>{name}</h3>

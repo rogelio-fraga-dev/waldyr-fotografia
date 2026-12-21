@@ -10,8 +10,9 @@ export const contact = {
   instagram: "https://www.instagram.com/waldyrmorais/",
 };
 
-export const whatsappLink = (text: string) =>
-  `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+// Mensagem que já vai escrita no WhatsApp. Nos serviços, o assunto é o nome do serviço.
+export const whatsappLink = (subject = "um trabalho") =>
+  `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Salve, Waldyr! Vi seu site e me interessei, queria trocar uma ideia sobre ${subject}.`)}`;
 
 export const heroShots = [m("projetos/casanatura1.jpg"), m("projetos/backstage3.jpg"), m("projetos/congado2.jpg"), m("projetos/casanatura4.jpg"), m("waldyr3.jpg")];
 

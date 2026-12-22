@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Wire } from "@/landing/components/Wire";
 import { MOTION, gsap } from "@/landing/lib/motion";
+import { asset } from "@/shared/asset";
 
 /** O logo em 3D. Um único globo: abre o site, vira o logo do menu e cresce no rodapé. */
 export function Globe() {
@@ -35,6 +36,7 @@ export function Globe() {
       const y = mix(mix(h / 2, home.top + home.height / 2, pose.dock), slot.top + slot.height / 2, foot);
       scale = mix(mix(1, (home.width * 1.13) / size, pose.dock), slot.height / size, foot);
       el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})`;
+      el.style.zIndex = foot > 0.5 ? "39" : ""; // no rodapé, passa por baixo do menu
     };
 
     place();
@@ -68,10 +70,11 @@ export function Globe() {
       if (!animate) return;
       const x = from.left + from.width / 2 - to.left - to.width / 2;
       const y = from.top + from.height / 2 - to.top - to.height / 2;
+      slot.style.zIndex = "45"; // sai de cima do menu
       el.animate(
         [{ transform: `translate(${x}px, ${y}px) scale(${(from.width * 1.13) / to.width})` }, { transform: "none" }],
         { duration: 1000, easing: "cubic-bezier(.3, .7, .2, 1)" },
-      );
+      ).onfinish = () => { slot.style.zIndex = ""; };
     };
     const land = () => {
       if (landed || pose.dock < 1) return;
@@ -108,6 +111,13 @@ export function Globe() {
     if (animate) reveal.play();
     else hide();
 
+    // Sem placa de vídeo (aparelho antigo ou sem memória), entra uma foto do globo no lugar.
+    const still = (on: boolean) => {
+      const page = document.documentElement;
+      page.style.setProperty("--still", `url(${asset("/midia/globo.webp")})`);
+      page.classList.toggle("no-globe", on);
+    };
+
     (async () => {
       const [T, { mergeGeometries }] = await Promise.all([import("three"), import("three/examples/jsm/utils/BufferGeometryUtils.js")]);
       if (disposed) return;
@@ -115,7 +125,7 @@ export function Globe() {
       try {
         renderer = new T.WebGLRenderer({ canvas: el, alpha: true, antialias: true });
       } catch {
-        return; // sem WebGL, o site segue sem o globo
+        return still(true);
       }
       renderer.toneMapping = T.ACESFilmicToneMapping;
 
@@ -145,8 +155,14 @@ export function Globe() {
         pmrem.dispose();
       };
       reflect();
-      // O celular pode tomar a placa de vídeo ao trocar de app. Na volta o reflexo é refeito, senão o globo fica preto.
-      el.addEventListener("webglcontextrestored", reflect);
+      // O navegador pode tomar a placa de vídeo. Na volta o reflexo é refeito, senão o globo fica preto.
+      const lost = () => still(true);
+      const back = () => {
+        reflect();
+        still(false);
+      };
+      el.addEventListener("webglcontextlost", lost);
+      el.addEventListener("webglcontextrestored", back);
       const camera = new T.PerspectiveCamera(30, 1, 0.1, 20);
       camera.position.z = 6.6;
       const chrome = new T.MeshStandardMaterial({ color: 0xe2e2e2, metalness: 1, roughness: 0.13 });
@@ -235,7 +251,8 @@ export function Globe() {
       cleanup = () => {
         gsap.ticker.remove(tick);
         removeEventListener("pointermove", move);
-        el.removeEventListener("webglcontextrestored", reflect);
+        el.removeEventListener("webglcontextlost", lost);
+        el.removeEventListener("webglcontextrestored", back);
         env.dispose();
         renderer.dispose();
       };

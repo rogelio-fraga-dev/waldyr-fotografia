@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import { LEGAL } from "@/landing/components/Legal";
 import { Wire } from "@/landing/components/Wire";
 import { contact, whatsappLink } from "@/landing/content/site";
 
@@ -26,6 +27,10 @@ export function Footer() {
         </address>
       </div>
       <p className="footer-name" ref={name}>Waldyr Morais</p>
+      <nav className="footer-rules wrap" aria-label="Regras do site">
+        {LEGAL.map(([href, name]) => <a key={href} href={href}>{name}</a>)}
+        <span>© 2026 Waldyr Morais</span>
+      </nav>
     </footer>
   );
 }

@@ -113,7 +113,7 @@ export const exampleTestimonials = [
   "Aqui entra o depoimento de quem gravou um videoclipe.",
 ];
 
-export const faq = [
+export const faq: { q: string; a: string; link?: [href: string, text: string] }[] = [
   {
     q: "Como funciona para fechar um trabalho?",
     a: "Me chama no WhatsApp e conta a ideia: o que é, o dia, a cidade e o que você precisa. A gente acerta o valor, você manda o sinal e a data é sua.",
@@ -144,6 +144,7 @@ export const faq = [
   },
   {
     q: "E se eu não quiser aparecer em uma foto?",
-    a: "Me chama no WhatsApp e diz qual é a foto. No sistema novo, toda foto vai ter um botão para pedir a retirada.",
+    a: "Eu pergunto antes de fotografar, mas você pode mudar de ideia. É só pedir que eu tiro do site. No sistema novo, toda foto vai ter um botão para isso.",
+    link: ["/retirar-foto", "Pedir a retirada"],
   },
 ];

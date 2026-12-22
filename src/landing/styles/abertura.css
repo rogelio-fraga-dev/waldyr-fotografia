@@ -3,7 +3,10 @@
 .intro .wire { transform-origin: left; }
 @keyframes intro-fallback { to { visibility: hidden; } }
 .globe { position: fixed; top: 0; left: 0; width: min(74vmin, 600px); aspect-ratio: 1; z-index: 60; pointer-events: none; will-change: transform; }
-.globe.landed { position: absolute; width: 100%; height: 100%; }
+.no-globe .globe { visibility: hidden; }
+.no-globe :is(.home, .globe-slot) { background: var(--still) center / 113% no-repeat !important; }
+.no-globe .globe-slot { background-size: 100% !important; }
+.globe.landed { position: absolute; z-index: auto; width: 100%; height: 100%; }
 
 /* Menu */
 .header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 2rem; padding: 14px var(--pad); background: linear-gradient(#080808f2, #080808b3 55%, #08080800); font-size: 1rem; }

@@ -5,7 +5,7 @@
 .said b { background: #fff; color: #000; padding: .2em .5em; font-size: .9rem; }
 .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6vw; padding-block: 14vh; align-items: start; }
 .faq-head p { margin-top: 1.2em; }
-.faq-head a { color: #fff; }
+.faq a { color: #fff; }
 .faq details { border-bottom: 1px solid #3a3a3a; }
 .faq summary { cursor: pointer; list-style: none; padding: 1.1em 0; font-size: clamp(1.25rem, 2vw, 1.9rem); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; color: #ececec; transition: padding .3s; }
 .faq summary::-webkit-details-marker { display: none; }

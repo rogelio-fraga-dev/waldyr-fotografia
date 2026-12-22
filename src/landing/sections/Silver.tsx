@@ -10,17 +10,15 @@ export function Silver() {
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: { trigger: ".silver-stage", start: "top 80%", end: "top -5%", scrub: true },
-      });
-      // A luz atravessa as palavras e depois cada foto, como prata girando na mão.
-      const light = [{ backgroundPosition: "90% 0" }, { backgroundPosition: "10% 0", ease: "none", stagger: 0.6 }] as const;
-      if (matchMedia("(hover: none)").matches) gsap.fromTo("h2 span", light[0], { ...light[1], duration: 1.8, scrollTrigger: { trigger: ".silver-stage", start: "top 45%" } });
-      else tl.fromTo("h2 span", light[0], { ...light[1], duration: 3 }, 0);
+      // A luz atravessa cada palavra quando ela sobe na tela e deixa a prata acesa.
+      // Só desliza uma faixa por cima: não redesenha o texto, então roda leve no celular.
+      gsap.utils.toArray<HTMLElement>("h2 span").forEach((word) =>
+        gsap.fromTo(word.querySelector("i"), { xPercent: -60 }, { xPercent: -6, ease: "none", scrollTrigger: { trigger: word, start: "top 92%", end: "top 32%", scrub: true } }));
+      // As fotos sobem girando e a mesma luz passa nelas.
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".plates", start: "top bottom", end: "top 25%", scrub: true } });
       gsap.utils.toArray<HTMLElement>(".plate").forEach((plate, i) => {
-        const at = 0.9 + i * 0.5;
-        tl.fromTo(plate, { y: "40vh", rotation: [-14, 12, -9][i] }, { y: 0, rotation: [-4, 2, 3][i], duration: 1.3, ease: "power2.out" }, at)
+        const at = i * 0.5;
+        tl.fromTo(plate, { y: "55vh", rotation: [-14, 12, -9][i] }, { y: 0, rotation: [-4, 2, 3][i], duration: 1.3, ease: "power2.out" }, at)
           .fromTo(plate.querySelector("i"), { xPercent: -100 }, { xPercent: 100, duration: 1 }, at + 0.6);
       });
     });
@@ -30,7 +28,7 @@ export function Silver() {
     <section className="silver" id="preto-e-prata" ref={root}>
       <div className="silver-stage">
         <div className="silver-view">
-          <h2><span>Preto</span> <span>&amp; Prata</span></h2>
+          <h2><span>Preto<i /></span> <span>&amp; Prata<i /></span></h2>
           <div className="plates">
             {plates.map(({ src, alt }) => (
               <figure className="plate" key={src}><Image src={src} alt={alt} fill sizes="(max-width: 760px) 50vw, 27vw" /><i /></figure>

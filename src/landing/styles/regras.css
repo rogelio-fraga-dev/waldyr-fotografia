@@ -1,0 +1,27 @@
+/* Termos, privacidade e retirada de foto: leitura calma, sem efeito */
+.legal { max-width: calc(46rem + var(--pad) * 2); margin-inline: auto; padding-block: 1rem 4rem; color: #d2d2d2; }
+.legal header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.legal header a { display: inline-flex; align-items: center; min-height: 46px; color: #fff; }
+.legal header a:first-child { font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+.legal h1 { font-size: clamp(2.7rem, 8vw, 5rem); line-height: .94; margin: clamp(2.5rem, 9vh, 6rem) 0 0; }
+.legal-lead { margin-top: 1.2rem; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.35; color: #ececec; text-wrap: pretty; }
+.legal .legal-brief { display: grid; gap: .7rem; margin-top: 2rem; padding: 1.3rem 1.4rem; list-style: none; background: var(--onyx); border: 1px solid #3a3a3a; color: #fff; }
+.legal section { margin-top: 2.8rem; }
+.legal h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.15; letter-spacing: -.02em; color: #fff; }
+.legal section p, .legal section ul, .legal section ol, .legal dl { margin-top: .9rem; }
+.legal section ul, .legal section ol { display: grid; gap: .5rem; padding-left: 1.3em; }
+.legal li::marker { color: #929292; }
+.legal b { color: #fff; }
+.legal dl { display: grid; gap: 1.2rem; }
+.legal dt { font-weight: 700; color: #fff; }
+.legal dd { margin: .2rem 0 0; }
+.legal section a { color: #fff; }
+.legal-ask { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.legal-ask a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.4em; border: 1px solid var(--silver); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.legal-ask a:first-child, .legal-ask a:hover { background: var(--silver); color: var(--bg); }
+.legal-ask a:first-child:hover { background: #fff; }
+.legal footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #3a3a3a; }
+.legal-talk { display: grid; justify-items: start; }
+.legal footer a { display: inline-flex; align-items: center; min-height: 46px; margin-right: 1.6rem; color: #fff; }
+.legal footer nav { margin-top: 1rem; }
+.legal footer p { margin-top: 1rem; font-size: .95rem; color: #929292; }

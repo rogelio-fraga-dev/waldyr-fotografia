@@ -7,7 +7,6 @@ import { Silver } from "@/landing/sections/Silver";
 import { Projects } from "@/landing/sections/Projects";
 import { Services } from "@/landing/sections/Services";
 import { Film } from "@/landing/sections/Film";
-import { Player } from "@/landing/components/Player";
 import { Phone } from "@/landing/sections/Phone";
 import { Footer } from "@/landing/components/Footer";
 import { BASE } from "@/shared/asset";
@@ -20,7 +19,6 @@ export default function Page() {
     <>
       <Globe />
       <Header />
-      <Player />
       <main>
         <Hero />
         <Strip />

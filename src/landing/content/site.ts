@@ -50,7 +50,6 @@ export const about = {
     ["Fotografa há", "13 anos"],
     ["Base", "Araguari e Uberlândia, MG"],
     ["Viaja", "Dependendo do evento"],
-    ["Também faz", "Música, como a que toca neste site"],
   ],
   photo: m("waldyr/waldyr3.jpg"),
   alt: "Waldyr de boné, com a mão cobrindo parte do rosto, iluminado pelo flash em uma festa",

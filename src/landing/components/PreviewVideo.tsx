@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/shared/asset";
 import { MOTION } from "@/landing/lib/motion";
-import { VIDEO_CLOSE, VIDEO_OPEN } from "@/landing/lib/sound";
 
 /** Prévia sem som na página. Um toque abre o vídeo com som e controles. */
 export function PreviewVideo({ src, full, poster, label }: { src: string; full: string; poster: string; label: string }) {
@@ -27,14 +26,12 @@ export function PreviewVideo({ src, full, poster, label }: { src: string; full: 
 
   const watch = () => {
     setOpen(true);
-    dispatchEvent(new Event(VIDEO_OPEN));
     viewer.current!.showModal();
     player.current!.play().catch(() => {}); // se o navegador barrar, os controles ficam na tela
   };
   const closed = () => {
     player.current!.pause();
     setOpen(false);
-    dispatchEvent(new Event(VIDEO_CLOSE));
   };
 
   return (

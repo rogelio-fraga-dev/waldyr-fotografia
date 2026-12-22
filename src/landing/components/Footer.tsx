@@ -23,7 +23,6 @@ export function Footer() {
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.instagram}>@waldyrmorais</a>
           <span>Araguari e Uberlândia, MG</span>
-          <span>Som do site: Waldyr Morais</span>
         </address>
       </div>
       <p className="footer-name" ref={name}>Waldyr Morais</p>

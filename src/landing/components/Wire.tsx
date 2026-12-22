@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { beat } from "@/landing/lib/sound";
 import { MOTION, gsap } from "@/landing/lib/motion";
 
 const STEP = 12; // distância entre os pontos da corda, em px
@@ -113,9 +112,6 @@ export function Wire({ speed = 30, tilt = 0 }: { speed?: number; tilt?: number }
       const scrolled = scrollY - lastScroll;
       lastScroll = scrollY;
       if (Math.abs(scrolled) > 3) pluck(Math.random() * width, gsap.utils.clamp(-5, 5, scrolled * 0.12));
-      // A batida da música bate no arame
-      const { hit } = beat();
-      if (hit > 0.07) pluck(Math.random() * width, (Math.random() < 0.5 ? -1 : 1) * Math.min(4.5, hit * 22));
       travel += speed * dt + scrolled * Math.sign(speed) * 0.35;
       spin += dt * 1.5 + scrolled * 0.006;
       for (let pass = 0; pass < 2; pass++) {

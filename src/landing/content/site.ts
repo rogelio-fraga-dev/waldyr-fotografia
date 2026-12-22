@@ -105,6 +105,7 @@ export const system = {
     { name: "Contratou um trabalho?", text: "Suas fotos e vídeos ficam em uma galeria fechada, que só você abre." },
     { name: "Não quer aparecer?", text: "Toda foto tem um botão para pedir a retirada." },
   ],
+  rules: { name: "Tudo com regra clara", text: "Como eu cuido das fotos, dos seus dados e de quem aparece." },
 };
 
 // Textos fictícios. Aparecem com a etiqueta EXEMPLO aqui e na prévia; no domínio final, não.

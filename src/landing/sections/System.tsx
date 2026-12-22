@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { LEGAL } from "@/landing/components/Legal";
 import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
 import { asset } from "@/shared/asset";
 import { system } from "@/landing/content/site";
@@ -214,6 +215,11 @@ export function System() {
         <ul className="system-extras">
           {system.extras.map(({ name, text }) => <li key={name}><strong>{name}</strong> {text}</li>)}
         </ul>
+
+        <div className="system-rules">
+          <p><strong>{system.rules.name}</strong> {system.rules.text}</p>
+          <nav aria-label="Regras do sistema">{LEGAL.map(([href, name]) => <a key={href} href={href}>{name}</a>)}</nav>
+        </div>
       </div>
     </section>
   );

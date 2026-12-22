@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Document } from "@/shared/Document";
-import { BASE, asset } from "@/shared/asset";
+import { PREVIEW, asset } from "@/shared/asset";
 import "@/landing/styles/index.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Shows, backstage, videoclipes e filmes. Araguari, Uberlândia e onde o rolê chamar.",
   openGraph: { images: [asset("/midia/waldyr/waldyr3.jpg")], locale: "pt_BR", type: "website" },
   // A prévia no GitHub Pages não deve aparecer no Google.
-  robots: BASE ? { index: false, follow: false } : undefined,
+  robots: PREVIEW ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = { themeColor: "#080808" };

@@ -9,12 +9,12 @@ import { Services } from "@/landing/sections/Services";
 import { Film } from "@/landing/sections/Film";
 import { Phone } from "@/landing/sections/Phone";
 import { Footer } from "@/landing/components/Footer";
-import { BASE } from "@/shared/asset";
+import { PREVIEW } from "@/shared/asset";
 import { exampleTestimonials, faq } from "@/landing/content/site";
 
 export default function Page() {
-  // Depoimentos de exemplo: só no desenvolvimento e na prévia do GitHub Pages, nunca no domínio final.
-  const showExamples = process.env.NODE_ENV === "development" || BASE !== "";
+  // Depoimentos de exemplo: só no desenvolvimento e enquanto o site for prévia.
+  const showExamples = process.env.NODE_ENV === "development" || PREVIEW;
   return (
     <>
       <Globe />

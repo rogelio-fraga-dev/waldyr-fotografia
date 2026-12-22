@@ -44,7 +44,10 @@ export function Hero() {
       return () => el.removeEventListener("pointermove", move);
     });
     mm.add(`${MOTION} and (hover: none)`, () => {
-      gsap.fromTo(el, { "--lx": "20vw", "--ly": "20vh" }, { "--lx": "85vw", "--ly": "45vh", duration: 5, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.fromTo(el, { "--lx": "20vw", "--ly": "20vh" }, {
+        "--lx": "85vw", "--ly": "45vh", duration: 5, repeat: -1, yoyo: true, ease: "sine.inOut",
+        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" }, // fora da tela, não gasta nada
+      });
     });
 
     let last = -Infinity;

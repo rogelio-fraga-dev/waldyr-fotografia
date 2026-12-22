@@ -106,6 +106,8 @@ export function Wire({ speed = 30, tilt = 0 }: { speed?: number; tilt?: number }
       before = py;
     };
 
+    const mobile = matchMedia("(hover: none)").matches;
+    let odd = false;
     let lastScroll = scrollY;
     const tick = (_: number, delta: number) => {
       const dt = Math.min(delta, 40) / 1000;
@@ -118,7 +120,8 @@ export function Wire({ speed = 30, tilt = 0 }: { speed?: number; tilt?: number }
         for (let i = 1; i < y.length - 1; i++) v[i] = (v[i] + (y[i - 1] + y[i + 1] - 2 * y[i]) * 0.3 - y[i] * 0.012) * 0.982;
         for (let i = 1; i < y.length - 1; i++) y[i] = gsap.utils.clamp(-34, 34, y[i] + v[i]);
       }
-      draw();
+      odd = !odd;
+      if (odd || !mobile) draw(); // no celular, metade dos quadros basta
     };
 
     // Só gasta processamento quando está na tela.

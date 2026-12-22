@@ -1,12 +1,9 @@
 .preview { position: relative; overflow: hidden; background: var(--onyx); }
 .preview > video { width: 100%; height: 100%; display: block; }
-.preview .watch { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; z-index: 2; }
-.watch span { display: inline-flex; align-items: center; gap: .7em; min-height: 52px; padding: 0 1.2em; background: #080808d9; color: #fff; font-weight: 700; transition: background .2s, color .2s; }
-.watch span::before { content: ""; width: 13px; height: 16px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.watch:hover span { background: #fff; color: var(--bg); }
-.video-viewer { border: 0; padding: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #050505; color: #fff; }
-.video-viewer::backdrop { background: #050505; }
-.video-viewer[open] { display: grid; place-items: center; }
-.video-viewer video { width: 100%; max-height: 100svh; aspect-ratio: 16 / 9; object-fit: contain; }
-.video-viewer > button { position: absolute; top: 12px; right: 12px; z-index: 2; min-height: 48px; padding: 0 1.2em; background: #080808d9; border: 1px solid #777; }
-.preview .hold { position: absolute; right: 14px; bottom: 14px; background: #080808cc; color: #fff; padding: .5em .9em; font-size: .95rem; z-index: 3; }
+.preview > .full { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.preview > .full[data-ready] { opacity: 1; }
+/* O vídeo inteiro é o botão; a etiqueta fica no canto para não tampar a imagem */
+.sound { position: absolute; inset: 0; width: 100%; z-index: 2; }
+.sound:focus-visible { outline-offset: -4px; }
+.sound span { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: .6em; min-height: 50px; padding: 0 1.1em; background: #080808e0; border: 1px solid #ffffff59; color: #fff; font-size: 1rem; font-weight: 700; transition: background .2s, color .2s; }
+.sound:hover span, .preview[data-loud] .sound span { background: #fff; color: var(--bg); }

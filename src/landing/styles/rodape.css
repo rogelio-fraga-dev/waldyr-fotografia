@@ -1,7 +1,7 @@
 /* Rodapé */
-.footer { overflow: hidden; }
+.footer { overflow-x: clip; }
 .footer-top { display: grid; grid-template-columns: 1fr min(36vw, 480px) 1fr; gap: 3vw; align-items: center; padding-block: 8vh 4vh; }
 .footer h2 { margin-bottom: .5em; }
-.globe-slot { aspect-ratio: 1; }
+.globe-slot { aspect-ratio: 1; position: relative; z-index: 45; pointer-events: none; }
 .footer address { font-style: normal; display: grid; gap: .6em; justify-content: end; }
-.footer-name { font-weight: 800; font-size: 15.6vw; line-height: .8; letter-spacing: -.065em; white-space: nowrap; text-align: center; padding: .05em 0 .2em; color: transparent; background: radial-gradient(circle 24vw at var(--gx, 50%) var(--gy, 0%), #fff, #8a8a8a 45%, #262626); background-clip: text; }
+.footer-name { font-weight: 800; font-size: 15.6vw; line-height: .8; letter-spacing: -.065em; white-space: nowrap; text-align: center; padding: .05em 0 .2em; color: transparent; background: radial-gradient(circle 24vw at var(--gx, 50%) var(--gy, 0%), #fff, #b5b5b5 45%, #6b6b6b); background-clip: text; }

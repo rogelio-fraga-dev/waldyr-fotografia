@@ -40,13 +40,16 @@ export function Services() {
         ))}
       </div></div>
       <div className="service-list">
-        {services.map(({ name, text, src }, i) => (
+        {services.map(({ name, text, detail, audience, src }, i) => (
           <a key={name} className="service" data-on={i === active || undefined}
             href={whatsappLink(name.toLowerCase())}
             onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
             <span className="service-photo" aria-hidden="true"><Image src={src} alt="" fill sizes="(max-width: 899px) 100vw, 1px" /></span>
             <h3>{name}</h3>
-            <p>{text} <b>Trocar uma ideia</b></p>
+            <p className="service-lead">{text}</p>
+            <p>{detail}</p>
+            <p className="service-for"><span>Para quem</span> {audience}</p>
+            <b>Trocar uma ideia</b>
           </a>
         ))}
       </div>

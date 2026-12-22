@@ -15,7 +15,7 @@
 
   .about { grid-template-columns: 1fr; padding-block: 7vh 5vh; }
   .finder { margin-right: calc(var(--pad) * -1); }
-  .silver-end, .film-copy, .system > div, .said, .faq, .services, .footer-top { grid-template-columns: 1fr; }
+  .silver-end, .film-copy, .said, .faq, .services, .footer-top { grid-template-columns: 1fr; }
   .service-frame { display: none; }
   .service-list { padding-block: 6vh 0; }
   .services h2 { display: block; font-size: 23vw; white-space: normal; }
@@ -29,17 +29,15 @@
   .film-view { height: auto; overflow: visible; }
   .film-screen { position: relative; inset: auto; aspect-ratio: 16 / 9; }
   .film-screen::after { content: none; }
-  .film-screen .preview .hold { top: auto; bottom: 10px; right: 10px; }
   .film-copy { position: static; gap: 1rem; padding-top: 1.6rem; }
   .silver-end .preview { margin-inline: calc(var(--pad) * -1); }
-  .watch span { min-height: 48px; font-size: .95rem; }
-  .preview .hold { bottom: 10px; right: 10px; padding: 0 .9em; }
-  .phone { justify-self: center; width: min(66vw, 290px); }
-  .system-copy { grid-row: 1; }
+  .sound span, .film-screen .sound span { top: auto; right: 10px; bottom: 10px; min-height: 46px; }
+  .system > div { display: block; }
+  .stage { height: 118vw; max-height: 620px; margin: 1.6rem calc(var(--pad) * -1) 0; }
+  .system-extras { grid-template-columns: 1fr; }
   .globe-slot { width: min(74vw, 420px); justify-self: center; }
   .footer address { justify-content: start; gap: 0; }
-  .footer address > *, .silver-end a, .film-copy a, .actions button { display: inline-flex; align-items: center; min-height: 46px; }
-  .preview .hold { min-height: 44px; }
+  .footer address > *, .silver-end a, .film-copy a, .faq-head a, .actions button { display: inline-flex; align-items: center; min-height: 46px; }
 }
 @media (max-width: 760px) {
   .hero { min-height: 560px; --cut: 0px; }
@@ -50,16 +48,25 @@
   h1 { font-size: min(23vw, 15svh); }
   .hero-copy p { margin: .8em 0; }
   .strip { height: 220px; margin-top: -60px; }
-  .silver h2 { font-size: 24vw; padding-block: 14vh 8vh; }
-  .plate { position: absolute; width: min(50vw, 24vh); }
-  .plate:nth-child(1) { left: 4vw; top: 17vh; margin: 0; }
-  .plate:nth-child(2) { right: 4vw; top: 31vh; margin: 0; }
-  .plate:nth-child(3) { left: 8vw; top: 49vh; margin: 0; }
-  .system li button { grid-template-columns: 1fr; gap: .2rem; }
+  .silver-view { min-height: 0; padding-block: 90px 4vh; }
+  .silver h2 { font-size: 24vw; }
+  .plates { position: relative; height: 116vw; margin-block: 3vw 5vw; }
+  .plate { position: absolute; width: 45vw; }
+  .plate:nth-child(1) { left: 0; top: 0; }
+  .plate:nth-child(2) { right: 0; top: 27vw; }
+  .plate:nth-child(3) { left: 2vw; top: 59vw; }
 }
 @media (max-width: 360px) {
   h1 { font-size: 21vw; }
   .actions button { display: none; }
+}
+/* Computador com tela baixa: notebook pequeno ou janela menor */
+@media (min-width: 900px) and (max-height: 760px) {
+  .header { padding-block: 6px; }
+  .home { width: 50px; height: 50px; }
+  .film-screen .sound span { top: 78px; }
+  .service-frame { top: 74px; height: calc(100vh - 100px); }
+  .steps button { padding-block: .6rem; }
 }
 /* Celular deitado */
 @media (max-height: 480px) and (orientation: landscape) {

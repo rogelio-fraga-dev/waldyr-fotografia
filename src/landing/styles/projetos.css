@@ -1,9 +1,9 @@
 /* Camadas próprias: a placa de vídeo só move, sem redesenhar a cada quadro */
 @media (prefers-reduced-motion: no-preference) {
-  .hang, .plate, .plate i, .hero-copy, .film video { will-change: transform; }
+  .hang, .plate, .plate i, .hero-copy, .film-screen { will-change: transform; }
 }
 
-/* Projetos: base para celular; em tela grande as fotos correm de lado sem prender a página */
+/* Projetos */
 .projects { overflow-x: clip; }
 .projects-open { padding: 6vh var(--pad) 4vh; }
 .projects-open h2 { color: #fff; }
@@ -29,6 +29,7 @@
 
 @media (min-width: 900px) {
   .projects-open h2 { font-size: 15vw; letter-spacing: -.055em; line-height: .8; }
+  .projects-open p { margin-top: max(.8em, 3.6vw); }
   .project { padding-block: 7vh; }
   .project-copy { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; column-gap: 4vw; align-items: start; }
   .project-copy h3 { grid-row: 1 / 4; }
@@ -36,13 +37,21 @@
   .project-copy .lead { margin-top: .3em; }
   .project dl { grid-area: 1 / 3 / 4 / 4; margin-top: .5em; }
   .project dl div { grid-template-columns: 6.5em 1fr; }
-  .hang-row { gap: 3vw; padding-bottom: 5vh; align-items: flex-start; }
+  .hang-row { gap: 3vw; padding-bottom: 6vh; align-items: flex-start; }
   .hang { --tall: 56vh; width: calc(var(--tall) * var(--ratio)); }
   .hang:nth-child(even) { --tall: 47vh; }
   .hang:nth-child(3) { --tall: 60vh; }
 }
-@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .hang-row { width: max-content; overflow: visible; will-change: transform; }
+
+/* Setas: só no computador; no celular o dedo já passa as fotos */
+.hang-box { position: relative; }
+.hang-arrow { display: none; }
+@media (min-width: 900px) {
+  .hang-arrow { position: absolute; z-index: 3; top: 27vh; display: grid; place-items: center; width: 62px; height: 84px; margin-top: -30px; background: #080808e6; border: 1px solid var(--silver); color: #fff; transition: background .2s, color .2s, opacity .25s, visibility .25s; }
+  .hang-arrow[data-side="-1"] { left: 0; border-left: 0; }
+  .hang-arrow[data-side="1"] { right: 0; border-right: 0; }
+  .hang-arrow:hover { background: var(--silver); color: var(--bg); }
+  .hang-arrow:disabled { opacity: 0; visibility: hidden; }
 }
 
 .viewer, .menu { border: 0; padding: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #080808f5; color: #ececec; }
@@ -57,3 +66,6 @@
 .viewer-actions button { min-height: 48px; padding: 0 1.2em; border: 1px solid #777; }
 .viewer-actions button:hover { background: var(--silver); color: var(--bg); }
 .viewer-actions button:last-child { margin-left: auto; }
+
+/* Pelo menu, o título para abaixo do cabeçalho */
+#preto-e-prata, #projetos { scroll-margin-top: 3.5rem; }

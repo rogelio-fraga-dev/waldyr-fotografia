@@ -12,6 +12,10 @@ export function Globe() {
     const el = canvas.current!;
     const cover = intro.current!;
     const animate = matchMedia(MOTION).matches;
+    // No celular a página rola fora do JavaScript, então perseguir o scroll treme. Lá o globo pousa dentro do rodapé.
+    const mobile = matchMedia("(hover: none), (max-width: 899px)").matches;
+    let landed = false;
+    let draw = () => {};
     let disposed = false;
     let cleanup = () => {};
 
@@ -20,12 +24,13 @@ export function Globe() {
     const mix = (a: number, b: number, t: number) => a + (b - a) * t;
     let scale = 1;
     const place = () => {
+      if (landed) return;
       const size = el.offsetWidth;
       const h = innerHeight;
       const slot = document.querySelector("[data-globe-slot]")!.getBoundingClientRect();
       const home = document.querySelector(".home")!.getBoundingClientRect();
       const t = gsap.utils.clamp(0, 1, (h - slot.top) / slot.height);
-      const foot = t * t * (3 - 2 * t);
+      const foot = mobile ? 0 : t * t * (3 - 2 * t);
       const x = mix(mix(document.documentElement.clientWidth / 2, home.left + home.width / 2, pose.dock), slot.left + slot.width / 2, foot);
       const y = mix(mix(h / 2, home.top + home.height / 2, pose.dock), slot.top + slot.height / 2, foot);
       scale = mix(mix(1, (home.width * 1.13) / size, pose.dock), slot.height / size, foot);
@@ -33,11 +38,66 @@ export function Globe() {
     };
 
     place();
-    addEventListener("scroll", place, { passive: true });
+    if (!mobile) addEventListener("scroll", place, { passive: true });
     addEventListener("resize", place);
 
+    // Celular: perto do rodapé o globo muda para dentro dele (fora da tela, sem tranco) e voa do menu até lá.
+    // O voo é uma animação do navegador e a rolagem é a nativa: as duas correm sem depender do JavaScript.
+    const home = document.querySelector<HTMLElement>(".home")!;
+    const slot = document.querySelector<HTMLElement>("[data-globe-slot]")!;
+    const nest = el.parentNode!;
+    const watchers: IntersectionObserver[] = [];
+    let close = false; // rodapé chegando
+    let seen = false; // lugar do globo já aparece na tela
+    const dock = () => {
+      if (!landed) return;
+      landed = false;
+      nest.insertBefore(el, cover.nextSibling);
+      el.classList.remove("landed");
+      el.style.opacity = "";
+      home.style.backgroundImage = "";
+      place();
+      draw();
+    };
+    const fly = () => {
+      if (!landed || el.style.opacity !== "0") return;
+      const from = home.getBoundingClientRect();
+      const to = slot.getBoundingClientRect();
+      home.style.backgroundImage = "";
+      el.style.opacity = "1";
+      if (!animate) return;
+      const x = from.left + from.width / 2 - to.left - to.width / 2;
+      const y = from.top + from.height / 2 - to.top - to.height / 2;
+      el.animate(
+        [{ transform: `translate(${x}px, ${y}px) scale(${(from.width * 1.13) / to.width})` }, { transform: "none" }],
+        { duration: 1000, easing: "cubic-bezier(.3, .7, .2, 1)" },
+      );
+    };
+    const land = () => {
+      if (landed || pose.dock < 1) return;
+      draw();
+      home.style.backgroundImage = `url(${el.toDataURL()})`; // o menu fica com um retrato parado do globo
+      landed = true;
+      slot.append(el);
+      el.classList.add("landed");
+      el.style.transform = "";
+      el.style.opacity = "0";
+      draw();
+      if (seen) fly();
+    };
+    if (mobile) {
+      watchers.push(
+        new IntersectionObserver((all) => { close = all.at(-1)!.isIntersecting; if (close) land(); else dock(); }, { rootMargin: "45% 0px" }),
+        new IntersectionObserver((all) => { seen = all.at(-1)!.isIntersecting; if (seen) fly(); }, { threshold: 0.4 }),
+      );
+      watchers.forEach((watcher) => watcher.observe(slot));
+    }
+
     const wire = cover.querySelector(".wire");
-    const hide = () => { cover.style.display = "none"; };
+    const hide = () => {
+      cover.style.display = "none";
+      if (close) land(); // a página abriu já no rodapé
+    };
     const reveal = gsap.timeline({ paused: true, onComplete: hide })
       .fromTo(wire, { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "power3.inOut" })
       .fromTo(pose, { spin: 0 }, { spin: 2.4, duration: 1.5, ease: "power2.out" }, 0)
@@ -49,7 +109,7 @@ export function Globe() {
     else hide();
 
     (async () => {
-      const T = await import("three");
+      const [T, { mergeGeometries }] = await Promise.all([import("three"), import("three/examples/jsm/utils/BufferGeometryUtils.js")]);
       if (disposed) return;
       let renderer: InstanceType<typeof T.WebGLRenderer>;
       try {
@@ -76,11 +136,17 @@ export function Globe() {
       light(6, 0, 2, 1, 8, 5);
       light(0, -6, 3, 6, 1, 3);
       light(2, 2, 7, 1.2, 4, 5);
-      const pmrem = new T.PMREMGenerator(renderer);
-      const env = pmrem.fromScene(studio, 0.02);
-
       const scene = new T.Scene();
-      scene.environment = env.texture;
+      let env: ReturnType<InstanceType<typeof T.PMREMGenerator>["fromScene"]>;
+      const reflect = () => {
+        const pmrem = new T.PMREMGenerator(renderer);
+        env = pmrem.fromScene(studio, 0.02);
+        scene.environment = env.texture;
+        pmrem.dispose();
+      };
+      reflect();
+      // O celular pode tomar a placa de vídeo ao trocar de app. Na volta o reflexo é refeito, senão o globo fica preto.
+      el.addEventListener("webglcontextrestored", reflect);
       const camera = new T.PerspectiveCamera(30, 1, 0.1, 20);
       camera.position.z = 6.6;
       const chrome = new T.MeshStandardMaterial({ color: 0xe2e2e2, metalness: 1, roughness: 0.13 });
@@ -122,6 +188,17 @@ export function Globe() {
           }
         }
       }
+      // Junta as peças: a placa de vídeo desenha 3 objetos em vez de 32.
+      const weld = (group: InstanceType<typeof T.Group>) => {
+        const parts = (group.children as InstanceType<typeof T.Mesh>[]).map((part) => {
+          part.updateMatrix();
+          return part.geometry.applyMatrix4(part.matrix);
+        });
+        group.clear();
+        group.add(new T.Mesh(mergeGeometries(parts), chrome));
+      };
+      weld(world);
+      weld(barbs);
       barbs.position.z = 1.16;
       scene.add(world, barbs, ring(1.24, 0.022));
 
@@ -132,9 +209,9 @@ export function Globe() {
       };
       // No menu o globo é pequeno: desenha em baixa para não serrilhar.
       let buffer = 0;
-      const draw = () => {
+      draw = () => {
         const density = Math.min(devicePixelRatio, 2);
-        const px = Math.round((scale < 0.3 ? 136 : el.clientWidth) * density);
+        const px = Math.round((scale < 0.3 && !landed ? 136 : el.clientWidth) * density);
         if (px !== buffer) renderer.setSize((buffer = px), px, false);
         const drift = animate ? performance.now() / 9000 + scrollY / 900 : 0.35;
         world.rotation.set(0.12, pose.spin + drift, 0);
@@ -144,22 +221,30 @@ export function Globe() {
         barbs.rotation.set(animate ? performance.now() / 1400 + scrollY / 260 : 0, turn.y * 0.12, 0);
         renderer.render(scene, camera);
       };
+      // Pequeno no menu do celular, metade dos quadros basta.
+      let skip = false;
+      const tick = () => {
+        skip = !skip && mobile && !landed && pose.dock === 1;
+        if (!skip) draw();
+      };
       if (animate) {
-        addEventListener("pointermove", move);
-        gsap.ticker.add(draw);
+        if (!mobile) addEventListener("pointermove", move);
+        gsap.ticker.add(tick);
       }
       draw();
       cleanup = () => {
-        gsap.ticker.remove(draw);
+        gsap.ticker.remove(tick);
         removeEventListener("pointermove", move);
+        el.removeEventListener("webglcontextrestored", reflect);
         env.dispose();
-        pmrem.dispose();
         renderer.dispose();
       };
     })();
 
     return () => {
       disposed = true;
+      watchers.forEach((watcher) => watcher.disconnect());
+      dock();
       reveal.kill();
       removeEventListener("scroll", place);
       removeEventListener("resize", place);

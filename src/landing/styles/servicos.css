@@ -10,8 +10,11 @@
 .service-list { padding-block: 9vh 5vh; }
 .services h2 { grid-column: 1 / -1; font-size: 14.2vw; line-height: .86; letter-spacing: -.06em; color: var(--bg); display: flex; justify-content: space-between; white-space: nowrap; margin-left: -.04em; }
 .service { display: block; text-decoration: none; padding-block: 5vh; }
-.service h3 { font-size: clamp(2.9rem, 7.6vw, 8rem); color: #6a6a6a; transition: color .35s, translate .35s; }
-.service p { margin-top: 1em; max-width: 34ch; }
-.service b { display: table; margin-top: .9em; color: var(--bg); border: 2px solid var(--bg); padding: .7em 1.1em; transition: background .25s, color .25s; }
+.service h3 { font-size: clamp(2.9rem, 6.6vw, 7rem); color: #5c5c5c; transition: color .35s, translate .35s; }
+.service p { margin-top: .9em; max-width: 48ch; }
+.service .service-lead { margin-top: .7em; font-size: clamp(1.25rem, 1.9vw, 1.8rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--bg); text-wrap: balance; }
+.service-for { font-weight: 700; }
+.service-for span { display: block; font-size: 1rem; font-weight: 500; color: #3d3d3d; }
+.service b { display: table; margin-top: 1.2em; color: var(--bg); border: 2px solid var(--bg); padding: .7em 1.1em; transition: background .25s, color .25s; }
 .service[data-on] h3 { color: var(--bg); translate: .12em 0; }
 .service[data-on] b { background: var(--bg); color: #fff; }

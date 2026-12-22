@@ -13,8 +13,8 @@
 .burst { position: absolute; left: var(--fx); top: var(--fy); width: 130vmax; height: 130vmax; margin: -65vmax; visibility: hidden; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(circle, #fff 0 3%, #fff3c4 7%, #d4af3788 18%, transparent 46%), repeating-conic-gradient(from 8deg, #ffe9a855 0 2deg, transparent 4deg 19deg); mask-image: radial-gradient(circle, #000 10%, transparent 60%); }
 .hero-light { position: absolute; inset: 0; background: #fff8e0; visibility: hidden; pointer-events: none; }
-.hero > .hero-copy { inset: auto var(--pad) 19vh 51%; }
-h1 { font-size: clamp(4rem, 11.4vw, 12.5rem); line-height: .84; letter-spacing: -.045em; color: #fff; margin-left: -.05em; }
+.hero > .hero-copy { inset: auto var(--pad) max(19vh, 14.5vw) 51%; }
+h1 { font-size: clamp(4rem, min(11.4vw, 19vh), 12.5rem); line-height: .84; letter-spacing: -.045em; color: #fff; margin-left: -.05em; }
 .hero-copy p { font-size: clamp(1.15rem, 1.7vw, 1.7rem); margin: 1.1em 0; color: #ececec; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
 .actions button { color: #fff; text-decoration: underline; text-underline-offset: .3em; }

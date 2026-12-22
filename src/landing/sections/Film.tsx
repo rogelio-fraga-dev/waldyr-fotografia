@@ -1,14 +1,19 @@
 "use client";
 import { useRef } from "react";
 import { MOTION, gsap, useGSAP } from "@/landing/lib/motion";
-import { PreviewVideo } from "@/landing/components/PreviewVideo";
+import { SoundVideo } from "@/landing/components/SoundVideo";
 
 export function Film() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
-      gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", end: () => (innerWidth < 900 ? "top 35%" : "top top"), invalidateOnRefresh: true, scrub: true } })
+      // No celular, só escala: recortar um vídeo a cada quadro trava.
+      if (innerWidth < 900) {
+        gsap.fromTo(".film-screen", { scale: 0.82 }, { scale: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top 90%", end: "top 35%", scrub: true } });
+        return;
+      }
+      gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", end: "top top", scrub: true } })
         // Abre no mesmo ângulo da faixa diagonal até ocupar a tela.
         .fromTo(".film-screen", { clipPath: "polygon(12% 48%, 88% 30%, 88% 52%, 12% 70%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", ease: "power1.inOut", duration: 2 })
         .fromTo(".preview > video", { scale: 1.3 }, { scale: 1, ease: "none", duration: 2 }, 0)
@@ -20,7 +25,7 @@ export function Film() {
     <section className="film" id="filme" ref={root}>
       <div className="film-view">
         <div className="film-screen">
-          <PreviewVideo src="/midia/filme/20-de-novembro-previa.mp4" full="/midia/filme/20-de-novembro-com-som.mp4" poster="/midia/filme/filme-pista.jpg" label="20 de novembro" />
+          <SoundVideo src="/midia/filme/20-de-novembro-previa.mp4" full="/midia/filme/20-de-novembro-com-som.mp4" poster="/midia/filme/filme-pista.jpg" label="20 de novembro" />
         </div>
         <div className="film-copy wrap">
           <h2>20 de novembro</h2>

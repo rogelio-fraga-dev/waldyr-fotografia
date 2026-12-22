@@ -7,10 +7,11 @@ import { Silver } from "@/landing/sections/Silver";
 import { Projects } from "@/landing/sections/Projects";
 import { Services } from "@/landing/sections/Services";
 import { Film } from "@/landing/sections/Film";
-import { Phone } from "@/landing/sections/Phone";
+import { System } from "@/landing/sections/System";
+import { Faq } from "@/landing/sections/Faq";
 import { Footer } from "@/landing/components/Footer";
 import { PREVIEW } from "@/shared/asset";
-import { exampleTestimonials, faq } from "@/landing/content/site";
+import { exampleTestimonials } from "@/landing/content/site";
 
 export default function Page() {
   // Depoimentos de exemplo: só no desenvolvimento e enquanto o site for prévia.
@@ -27,7 +28,7 @@ export default function Page() {
         <Projects />
         <Services />
         <Film />
-        <Phone />
+        <System />
         {showExamples && (
           <section className="said wrap" aria-label="Depoimentos de exemplo">
             <h2>Quem já colou</h2>
@@ -39,17 +40,7 @@ export default function Page() {
             ))}
           </section>
         )}
-        <section className="faq wrap" id="faq">
-          <h2>Antes de fechar</h2>
-          <div>
-            {faq.map(({ q, a }) => (
-              <details key={q} name="faq">
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Faq />
       </main>
       <Footer />
     </>

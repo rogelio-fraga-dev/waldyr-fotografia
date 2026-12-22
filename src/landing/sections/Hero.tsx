@@ -83,7 +83,7 @@ export function Hero() {
       </div>
       <div className="hero-edge" aria-hidden="true" />
       <div className="hero-man">
-        <Image src="/midia/waldyr/waldyr1.jpg" alt="Waldyr Morais sorrindo no meio da festa, com a câmera e o flash na mão" fill preload sizes="(max-width: 760px) 100vw, 50vw" />
+        <Image src="/midia/waldyr/waldyr1-sozinho.jpg" alt="Waldyr Morais sorrindo na festa, com a câmera e o flash na mão" fill preload sizes="(max-width: 760px) 100vw, 50vw" />
       </div>
       <i className="burst" aria-hidden="true" />
       <i className="hero-light" aria-hidden="true" />
